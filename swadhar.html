@@ -40,12 +40,46 @@ body{
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .f{display:flex;flex-direction:column;gap:5px}
 .f label{font-size:13px;font-weight:600;color:#444}
-.f input{
+.f input,.f select{
   font-family:inherit;font-size:14px;color:#222;background:#fff;
   border:1px solid #ccc;border-radius:5px;padding:9px 10px;outline:none;
   transition:border-color .2s,box-shadow .2s;
 }
-.f input:focus{border-color:#1565c0;box-shadow:0 0 0 3px rgba(21,101,192,.15)}
+.f input:focus,.f select:focus{border-color:#1565c0;box-shadow:0 0 0 3px rgba(21,101,192,.15)}
+.sdd-wrap{position:relative;display:flex;align-items:center}
+.sdd-input{width:100%;padding-right:32px !important;cursor:pointer;text-overflow:ellipsis}
+.sdd-wrap.open .sdd-input{cursor:text;border-color:#1565c0;box-shadow:0 0 0 3px rgba(21,101,192,.15)}
+.sdd-arrow{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:#555;font-size:13px;cursor:pointer;
+  padding:4px;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.sdd-wrap.open .sdd-arrow{transform:translateY(-50%) rotate(180deg);color:#1565c0}
+.sdd-panel{
+  position:fixed;z-index:9999;background:#fff;border:1px solid #cbd5e1;
+  border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.18);
+  max-height:280px;overflow-y:auto;display:none;
+}
+.sdd-panel.open{display:block}
+.sdd-group{
+  padding:7px 11px 5px;font-size:12px;font-weight:700;color:#1565c0;
+  background:#eff6ff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;
+  position:sticky;top:0;z-index:1;
+}
+.sdd-group:first-child{border-top:none}
+.sdd-opt{
+  padding:8px 12px;font-size:13.5px;color:#222;cursor:pointer;
+  line-height:1.4;white-space:normal;word-break:break-word;
+  border-bottom:1px solid #f1f5f9;
+}
+.sdd-opt:last-child{border-bottom:none}
+.sdd-opt:hover,.sdd-opt.active{background:#e3f2fd;color:#0d47a1}
+.sdd-opt.selected{background:#dbeafe;font-weight:600;color:#0d47a1}
+.sdd-opt.other-opt{font-weight:600;color:#1565c0;background:#fafafa}
+.sdd-opt.other-opt:hover,.sdd-opt.other-opt.active{background:#e3f2fd;color:#0d47a1}
+.sdd-empty{padding:10px 12px;font-size:13px;color:#666;text-align:center}
+.manual-input{margin-top:4px;display:none}
+.manual-input.show{display:block}
 
 .gen-bar{padding:18px 20px 22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .btn-action{
@@ -131,15 +165,62 @@ body{
     <div class="section-title">२. शैक्षणिक माहिती</div>
     <div class="section-body">
       <div class="g2">
-        <div class="f"><label>महाविद्यालय / संस्था *</label><input type="text" id="college" placeholder="उदा. झील कॉलेज ऑफ इंजिनिअरिंग अँड रिसर्च, पुणे"/></div>
-        <div class="f"><label>अभ्यासक्रम *</label><input type="text" id="course" placeholder="उदा. रोबोटिक्स अँड ऑटोमेशन"/></div>
+        <div class="f">
+          <label for="collegeSearch">कॉलेजचे नाव *</label>
+          <input type="hidden" id="college"/>
+          <div class="sdd-wrap" id="collegeWrap">
+            <input type="text" id="collegeSearch" class="sdd-input" placeholder="कॉलेजचे नाव निवडा किंवा शोधा..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="collegePanel"/>
+            <button type="button" class="sdd-arrow" aria-label="पर्याय पहा" tabindex="-1">▾</button>
+          </div>
+          <input type="text" id="collegeManual" class="manual-input" placeholder="संपूर्ण कॉलेजचे नाव लिहा"/>
+        </div>
+        <div class="f">
+          <label for="courseSearch">अभ्यासक्रम *</label>
+          <input type="hidden" id="course"/>
+          <div class="sdd-wrap" id="courseWrap">
+            <input type="text" id="courseSearch" class="sdd-input" placeholder="अभ्यासक्रम निवडा किंवा शोधा..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="coursePanel"/>
+            <button type="button" class="sdd-arrow" aria-label="पर्याय पहा" tabindex="-1">▾</button>
+          </div>
+          <input type="text" id="courseManual" class="manual-input" placeholder="अभ्यासक्रमाचे नाव लिहा"/>
+        </div>
       </div>
       <div class="g2">
-        <div class="f"><label>शैक्षणिक वर्ष *</label><input type="text" id="academicYear" placeholder="२०२६-२०२७"/></div>
-        <div class="f"><label>वर्ष (F.Y / S.Y / T.Y / Final Year) *</label><input type="text" id="year" placeholder="F.Y / S.Y / T.Y / Final Year"/></div>
+        <div class="f">
+          <label for="academicYearSelect">शैक्षणिक वर्ष *</label>
+          <input type="hidden" id="academicYear"/>
+          <select id="academicYearSelect">
+            <option value="">-- शैक्षणिक वर्ष निवडा --</option>
+            <option value="2025-26">2025-26</option>
+            <option value="2026-27">2026-27</option>
+            <option value="2027-28">2027-28</option>
+            <option value="2028-29">2028-29</option>
+            <option value="2029-30">2029-30</option>
+            <option value="__OTHER__">Other (Manual Entry)</option>
+          </select>
+          <input type="text" id="academicYearManual" class="manual-input" placeholder="शैक्षणिक वर्ष लिहा (उदा. 2024-25)"/>
+        </div>
+        <div class="f">
+          <label for="year">वर्ष (F.Y / S.Y / T.Y / Final Year) *</label>
+          <select id="year">
+            <option value="">-- वर्ष निवडा --</option>
+            <option value="F.Y.">F.Y.</option>
+            <option value="S.Y.">S.Y.</option>
+            <option value="T.Y.">T.Y.</option>
+            <option value="Final Year">Final Year</option>
+          </select>
+        </div>
       </div>
       <div class="g2">
-        <div class="f"><label>जिल्हा *</label><input type="text" id="district" placeholder="पुणे"/></div>
+        <div class="f">
+          <label for="districtSelect">जिल्हा *</label>
+          <input type="hidden" id="district"/>
+          <select id="districtSelect">
+            <option value="">-- जिल्हा निवडा --</option>
+            <option value="Pune">Pune</option>
+            <option value="__OTHER__">Other (Manual Entry)</option>
+          </select>
+          <input type="text" id="districtManual" class="manual-input" placeholder="जिल्ह्याचे नाव लिहा"/>
+        </div>
         <div class="f"><label>तारीख *</label><input type="date" id="date"/></div>
       </div>
     </div>
@@ -156,7 +237,12 @@ body{
 </footer>
 
 <script>
-document.getElementById('date').valueAsDate = new Date();
+const dateEl = document.getElementById('date');
+const now = new Date();
+dateEl.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+dateEl.addEventListener('click', () => {
+  try { dateEl.showPicker?.(); } catch (_) {}
+});
 
 let photoData = '';
 document.getElementById('photo').addEventListener('change', e => {
@@ -187,6 +273,312 @@ const pad2 = n => String(n).padStart(2, '0');
 // Escape user text so it can't break the generated HTML
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+const ENG_BRANCHES = [
+  'Artificial Intelligence & Data Science',
+  'Artificial Intelligence & Machine Learning',
+  'Computer Engineering',
+  'Computer Engineering (Regional Language)',
+  'Information Technology',
+  'Electronics & Computer Engineering',
+  'Electronics & Telecommunication (E & TC) Engineering',
+  'Electrical Engineering',
+  'Mechanical Engineering',
+  'Robotics & Automation',
+  'Civil Engineering'
+];
+
+const COLLEGE_GROUPS = [
+  {
+    group: 'Narhe Campus – Zeal Education Society, Pune',
+    items: [
+      "Zeal Education Society's Zeal College of Engineering and Research, Narhe, Pune",
+      'Zeal Polytechnic, Narhe, Pune',
+      'Zeal Institute of Business Administration, Computer Application and Research (ZIBACAR), Narhe, Pune',
+      'Zeal Institute of Management and Computer Application (ZIMCA), Narhe, Pune',
+      'Zeal Junior College, Narhe, Pune',
+      'Zeal Private Industrial Training Institute (I.T.I.), Narhe, Pune'
+    ]
+  },
+  {
+    group: '',
+    items: [{ label: 'Other (Manual Entry)', isOther: true }]
+  }
+];
+
+const COURSE_GROUPS = [
+  { group: 'Engineering (Degree)', items: ENG_BRANCHES.map(b => `BE/B.Tech in ${b}`) },
+  { group: 'Diploma Engineering', items: ENG_BRANCHES.map(b => `Diploma in ${b}`) },
+  { group: 'Management Courses', items: ['Master of Business Administration (MBA)', 'Master of Computer Applications (MCA)'] },
+  { group: 'Junior College', items: ['11th Standard', '12th Standard'] },
+  { group: 'ITI', items: ['ITI'] },
+  { group: 'Other', items: [{ label: 'Other (Manual Entry)', isOther: true }] }
+];
+
+const openDropdowns = [];
+
+function initSearchableDropdown({ hiddenId, wrapId, inputId, manualId, panelId, groups }) {
+  const hidden = document.getElementById(hiddenId);
+  const wrap = document.getElementById(wrapId);
+  const input = document.getElementById(inputId);
+  const manual = document.getElementById(manualId);
+  const arrow = wrap.querySelector('.sdd-arrow');
+
+  const panel = document.createElement('div');
+  panel.className = 'sdd-panel';
+  panel.id = panelId;
+  panel.setAttribute('role', 'listbox');
+  document.body.appendChild(panel);
+
+  const flatItems = [];
+  groups.forEach((g, gi) => {
+    g.items.forEach((entry, ii) => {
+      const obj = typeof entry === 'string' ? { label: entry, isOther: false } : entry;
+      flatItems.push({
+        key: `${gi}:${ii}`,
+        group: g.group,
+        label: obj.label,
+        isOther: !!obj.isOther
+      });
+    });
+  });
+
+  let isOpen = false;
+  let selectedKey = null;
+  let selectedLabel = '';
+  let isOther = false;
+  let activeIdx = -1;
+  let visibleItems = [];
+
+  function syncHidden() {
+    hidden.value = isOther ? manual.value.trim() : (selectedKey ? selectedLabel : '');
+  }
+
+  function positionPanel() {
+    const r = input.getBoundingClientRect();
+    const w = Math.min(r.width, window.innerWidth - 16);
+    const left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+    const spaceBelow = window.innerHeight - r.bottom - 8;
+    const spaceAbove = r.top - 8;
+    panel.style.width = w + 'px';
+    panel.style.left = left + 'px';
+    if (spaceBelow >= 190 || spaceBelow >= spaceAbove) {
+      panel.style.top = (r.bottom + 4) + 'px';
+      panel.style.bottom = 'auto';
+      panel.style.maxHeight = Math.min(280, Math.max(120, spaceBelow)) + 'px';
+    } else {
+      panel.style.top = 'auto';
+      panel.style.bottom = (window.innerHeight - r.top + 4) + 'px';
+      panel.style.maxHeight = Math.min(280, Math.max(120, spaceAbove)) + 'px';
+    }
+  }
+
+  function highlightActive() {
+    const nodes = panel.querySelectorAll('.sdd-opt');
+    nodes.forEach((n, i) => n.classList.toggle('active', i === activeIdx));
+    if (activeIdx >= 0 && nodes[activeIdx]) {
+      nodes[activeIdx].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function render(query) {
+    const q = query.trim().toLowerCase();
+    panel.innerHTML = '';
+    visibleItems = [];
+    activeIdx = -1;
+
+    const regularMatches = flatItems.filter(it => !it.isOther && (!q || it.label.toLowerCase().includes(q) || it.group.toLowerCase().includes(q)));
+    const otherItem = flatItems.find(it => it.isOther);
+
+    const grouped = new Map();
+    for (const it of regularMatches) {
+      if (!grouped.has(it.group)) grouped.set(it.group, []);
+      grouped.get(it.group).push(it);
+    }
+
+    if (regularMatches.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'sdd-empty';
+      empty.textContent = 'जुळणारा पर्याय सापडला नाही';
+      panel.appendChild(empty);
+    } else {
+      for (const [grp, items] of grouped.entries()) {
+        if (grp) {
+          const hdr = document.createElement('div');
+          hdr.className = 'sdd-group';
+          hdr.textContent = grp;
+          panel.appendChild(hdr);
+        }
+        items.forEach(it => appendOption(it));
+      }
+    }
+
+    if (otherItem) {
+      if (otherItem.group && regularMatches.length > 0) {
+        const hdr = document.createElement('div');
+        hdr.className = 'sdd-group';
+        hdr.textContent = otherItem.group;
+        panel.appendChild(hdr);
+      }
+      appendOption(otherItem);
+    }
+  }
+
+  function appendOption(it) {
+    const opt = document.createElement('div');
+    const idx = visibleItems.length;
+    visibleItems.push(it);
+    opt.className = 'sdd-opt' + (it.isOther ? ' other-opt' : '') + (it.key === selectedKey ? ' selected' : '');
+    opt.setAttribute('role', 'option');
+    opt.setAttribute('aria-selected', it.key === selectedKey ? 'true' : 'false');
+    opt.textContent = it.label;
+    opt.addEventListener('mousedown', e => {
+      e.preventDefault(); // Keep focus control clean before click
+      selectItem(it);
+    });
+    opt.addEventListener('mouseenter', () => {
+      activeIdx = idx;
+      highlightActive();
+    });
+    panel.appendChild(opt);
+  }
+
+  function selectItem(it) {
+    selectedKey = it.key;
+    selectedLabel = it.label;
+    isOther = it.isOther;
+    input.value = it.label;
+    manual.classList.toggle('show', isOther);
+    syncHidden();
+    close(false);
+    if (isOther) manual.focus();
+  }
+
+  function open(showAll) {
+    openDropdowns.forEach(ctrl => { if (ctrl !== controller) ctrl.close(true); });
+    isOpen = true;
+    wrap.classList.add('open');
+    input.setAttribute('aria-expanded', 'true');
+    render(showAll ? '' : input.value);
+    panel.classList.add('open');
+    positionPanel();
+  }
+
+  function close(restoreLabel) {
+    if (!isOpen) return;
+    isOpen = false;
+    wrap.classList.remove('open');
+    input.setAttribute('aria-expanded', 'false');
+    panel.classList.remove('open');
+    activeIdx = -1;
+    if (restoreLabel) input.value = selectedLabel;
+  }
+
+  const controller = { close, isOpen: () => isOpen, positionPanel, contains: t => wrap.contains(t) || panel.contains(t) };
+  openDropdowns.push(controller);
+
+  input.addEventListener('focus', () => {
+    open(true);
+    if (selectedLabel) input.select();
+  });
+  input.addEventListener('click', () => {
+    if (!isOpen) open(true);
+  });
+  input.addEventListener('input', () => {
+    if (!isOpen) open(false);
+    else { render(input.value); positionPanel(); }
+  });
+  input.addEventListener('keydown', e => {
+    if (!isOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      open(true);
+      return;
+    }
+    if (!isOpen) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIdx = visibleItems.length ? (activeIdx + 1) % visibleItems.length : -1;
+      highlightActive();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIdx = visibleItems.length ? (activeIdx <= 0 ? visibleItems.length - 1 : activeIdx - 1) : -1;
+      highlightActive();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = activeIdx >= 0 ? visibleItems[activeIdx] : (visibleItems.length === 1 ? visibleItems[0] : null);
+      if (target) selectItem(target);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      close(true);
+    }
+  });
+  input.addEventListener('blur', () => {
+    setTimeout(() => {
+      if (isOpen && !panel.contains(document.activeElement)) close(true);
+    }, 120);
+  });
+  arrow.addEventListener('mousedown', e => {
+    e.preventDefault();
+    if (isOpen) close(true);
+    else input.focus();
+  });
+  manual.addEventListener('input', syncHidden);
+}
+
+function initManualSelect(selectId, manualId, hiddenId) {
+  const sel = document.getElementById(selectId);
+  const manual = document.getElementById(manualId);
+  const hidden = document.getElementById(hiddenId);
+  function sync() {
+    const other = sel.value === '__OTHER__';
+    manual.classList.toggle('show', other);
+    hidden.value = other ? manual.value.trim() : sel.value;
+  }
+  sel.addEventListener('change', () => {
+    sync();
+    if (sel.value === '__OTHER__') manual.focus();
+  });
+  manual.addEventListener('input', sync);
+  sync();
+}
+
+document.addEventListener('mousedown', e => {
+  openDropdowns.forEach(c => { if (c.isOpen() && !c.contains(e.target)) c.close(true); });
+});
+window.addEventListener('resize', () => {
+  openDropdowns.forEach(c => { if (c.isOpen()) c.positionPanel(); });
+});
+window.addEventListener('scroll', e => {
+  openDropdowns.forEach(c => {
+    if (c.isOpen() && !c.contains(e.target)) c.positionPanel();
+  });
+}, true);
+
+initSearchableDropdown({
+  hiddenId: 'college',
+  wrapId: 'collegeWrap',
+  inputId: 'collegeSearch',
+  manualId: 'collegeManual',
+  panelId: 'collegePanel',
+  groups: COLLEGE_GROUPS
+});
+initSearchableDropdown({
+  hiddenId: 'course',
+  wrapId: 'courseWrap',
+  inputId: 'courseSearch',
+  manualId: 'courseManual',
+  panelId: 'coursePanel',
+  groups: COURSE_GROUPS
+});
+initManualSelect('academicYearSelect', 'academicYearManual', 'academicYear');
+initManualSelect('districtSelect', 'districtManual', 'district');
+
+const focusTargets = {
+  college: () => document.getElementById('collegeManual').classList.contains('show') ? 'collegeManual' : 'collegeSearch',
+  course: () => document.getElementById('courseManual').classList.contains('show') ? 'courseManual' : 'courseSearch',
+  academicYear: () => document.getElementById('academicYearManual').classList.contains('show') ? 'academicYearManual' : 'academicYearSelect',
+  district: () => document.getElementById('districtManual').classList.contains('show') ? 'districtManual' : 'districtSelect'
+};
+
 function fmtDate(str) {
   if (!str) return '__________';
   const d = new Date(str + 'T00:00:00');
@@ -198,7 +590,7 @@ function validate() {
   for (const id of req) {
     if (!gv(id)) {
       alert('कृपया सर्व आवश्यक फील्ड (*) भरा!');
-      document.getElementById(id).focus();
+      document.getElementById(focusTargets[id] ? focusTargets[id]() : id).focus();
       return false;
     }
   }
@@ -228,7 +620,10 @@ function page1(d) {
     १) मी कोणत्याही शासकीय वसतिगृहात राहत नाही व वसतिगृहासंदर्भात कोणतीही सवलत घेतलेली नाही.<br>
     २) मी पुणे येथील स्थानिक रहिवासी नाही.<br>
     ३) मी कोणतीही नोकरी व व्यवसाय करत नाही.<br>
-    ४) मी माझे आई-वडील व कुटुंबासोबत राहत नाही.
+    ४) मी माझे आई-वडील व कुटुंबासोबत राहत नाही.<br>
+    ५) मी विद्यावेतन योजनेचा लाभ घेतलेला नाही.<br>
+    ६) मी कामगार कल्याण योजनेचे लाभ घेतलेला नाही.<br>
+    ७) मी स्वाधार/आधार/स्वयंम योजनेचा लाभ ७ वर्षापेक्षा जास्त घेतलेला नाही.
   </p>
   <p>शपथपत्रातील सर्व मजकूर खरा व बरोबर आहे. सदरील माहिती खोटी आढळून आल्यास मी भा.दं.वि. कलम १९३ (२), १९९ व २०० प्रमाणे होणाऱ्या शिक्षेस पात्र राहीन.</p>
   ${signBlock(d)}
